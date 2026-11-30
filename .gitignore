@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+checkpoints/
+chest_xray/
+*.h5
+*.keras
