@@ -307,6 +307,20 @@ def main():
     member_ece = {m: [ece(yt, runs[(m, s)]['test_p']) for s in seeds] for m in M}
     md.append("Member ECE: " + ", ".join(f"{PRETTY[m]} {ms(v, False)}" for m, v in member_ece.items()))
 
+    # ---- the same values with three decimals, as printed in the paper ------
+    def m3(v):
+        return f"{np.mean(v):.3f} ± {np.std(v, ddof=1) if len(v) > 1 else 0:.3f}"
+    md.append("\n## Values with three decimals (as in the paper's tables), mean ± SD over seeds\n")
+    md.append("| Model | Macro AUC | ECE |\n|---|---|---|")
+    for m in M:
+        fmm = [full_metrics(yt, runs[(m, s)]["test_p"]) for s in seeds]
+        md.append(f"| {PRETTY[m]} | {m3([f['macro_auc'] for f in fmm])} | {m3([f['ece'] for f in fmm])} |")
+    md.append(f"| Soft-vote ensemble (4) | {m3([f['macro_auc'] for f in fm])} | {m3([f['ece'] for f in fm])} |")
+    tta = [full_metrics(yt, soft_vote([_p(runs[(m, s)], 'test', True) for m in M])) for s in seeds]
+    md.append(f"| Soft-vote ensemble (4) + flip TTA | {m3([f['macro_auc'] for f in tta])} | {m3([f['ece'] for f in tta])} |")
+    md.append("\nEnsemble per-class AUC: " + ", ".join(
+        f"{cls} {m3([f['auc'][k] for f in fm])}" for k, cls in enumerate(C.CLASS_NAMES)))
+
     # ---- McNemar ------------------------------------------------------------
     md.append("\n## Exact McNemar test, ensemble vs each member (every seed)\n")
     md.append("| Seed | Comparator | Ensemble only | Comparator only | p (two-sided) | "

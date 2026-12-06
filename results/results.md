@@ -35,6 +35,19 @@ Seeds: [0, 1, 2]. Test images: 624. Validation images: 523.
 Macro F1: 0.84 ± 0.02; macro AUC: 0.96 ± 0.00; ECE: 0.06 ± 0.01
 Member ECE: VGG16 0.04 ± 0.00, ResNet50 0.04 ± 0.00, DenseNet121 0.06 ± 0.01, Xception 0.04 ± 0.00
 
+## Values with three decimals (as in the paper's tables), mean ± SD over seeds
+
+| Model | Macro AUC | ECE |
+|---|---|---|
+| VGG16 | 0.944 ± 0.005 | 0.042 ± 0.001 |
+| ResNet50 | 0.944 ± 0.002 | 0.043 ± 0.001 |
+| DenseNet121 | 0.954 ± 0.002 | 0.061 ± 0.006 |
+| Xception | 0.948 ± 0.011 | 0.039 ± 0.005 |
+| Soft-vote ensemble (4) | 0.959 ± 0.002 | 0.064 ± 0.007 |
+| Soft-vote ensemble (4) + flip TTA | 0.959 ± 0.002 | 0.067 ± 0.003 |
+
+Ensemble per-class AUC: NORMAL 0.967 ± 0.003, BACTERIA 0.974 ± 0.002, VIRUS 0.935 ± 0.004
+
 ## Exact McNemar test, ensemble vs each member (every seed)
 
 | Seed | Comparator | Ensemble only | Comparator only | p (two-sided) | p × 4 (Bonferroni) |
