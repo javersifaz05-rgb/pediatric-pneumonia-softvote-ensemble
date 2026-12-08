@@ -18,11 +18,11 @@ Seeds: [0, 1, 2]. Test images: 624. Validation images: 523.
 
 ## Soft-vote ensemble per seed
 
-| Seed | Correct | Accuracy (%) | 95% bootstrap CI |
+| Seed | Correct | Accuracy (%) | 95% patient-level bootstrap CI |
 |---|---|---|---|
-| 0 | 527 | 84.46 | 81.41–87.18 |
-| 1 | 542 | 86.86 | 84.13–89.42 |
-| 2 | 526 | 84.29 | 81.41–87.34 |
+| 0 | 527 | 84.46 | 80.64–87.96 |
+| 1 | 542 | 86.86 | 83.25–90.07 |
+| 2 | 526 | 84.29 | 80.41–87.86 |
 
 ## Ensemble per-class metrics, mean ± SD over seeds
 
@@ -124,10 +124,10 @@ Top 15 of 126 configurations by validation accuracy (full list in extended_ablat
 
 **Validation-selected configuration:** VGG16 + ResNet50 + DenseNet121 + Xception, TTA on. Test accuracy 85.20 ± 0.72 %.
 
-| Seed | Selected config acc (%) | 95% bootstrap CI | Paper ensemble (4) acc (%) | Selected only | Paper only | McNemar p |
+| Seed | Selected config acc (%) | 95% patient-level bootstrap CI | Paper ensemble (4) acc (%) | Selected only | Paper only | McNemar p |
 |---|---|---|---|---|---|---|
-| 0 | 84.46 | 81.41–87.18 | 84.46 | 6 | 6 | 1 |
-| 1 | 85.90 | 83.33–88.62 | 86.86 | 2 | 8 | 0.11 |
-| 2 | 85.26 | 82.53–88.14 | 84.29 | 9 | 3 | 0.15 |
+| 0 | 84.46 | 80.43–87.95 | 84.46 | 6 | 6 | 1 |
+| 1 | 85.90 | 82.30–89.34 | 86.86 | 2 | 8 | 0.11 |
+| 2 | 85.26 | 81.48–88.80 | 84.29 | 9 | 3 | 0.15 |
 
 Selected config: macro F1 0.84 ± 0.01, macro AUC 0.96 ± 0.00, ECE 0.07 ± 0.00; per-class recall NORMAL 0.76 ± 0.02, BACTERIA 0.95 ± 0.01, VIRUS 0.84 ± 0.01

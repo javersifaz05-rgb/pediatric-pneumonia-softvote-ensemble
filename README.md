@@ -22,7 +22,7 @@ The ensemble averages the softmax outputs of four ImageNet-pretrained CNNs (VGG1
 | Xception | 82.32 ± 1.91 | 55.98 ± 4.84 | 0.948 | 0.039 |
 | **Soft vote (4)** | **85.20 ± 1.44** | 60.79 ± 14.20 | 0.959 | 0.064 |
 
-Full tables (per seed, bootstrap CIs, per-class metrics, exact McNemar tests, subset and extended ablations) are in [`results/results.md`](results/results.md). Its last section repeats the AUC and ECE values with three decimals, as printed in the paper.
+Full tables (per seed, patient-level bootstrap CIs, per-class metrics, exact McNemar tests, subset and extended ablations) are in [`results/results.md`](results/results.md). Its last section repeats the AUC and ECE values with three decimals, as printed in the paper.
 
 ## Repository layout
 
