@@ -38,17 +38,57 @@ Each `predictions/<model>_seed<k>.npz` holds `val_files`, `val_y`, `val_p`, `tes
 
 ## Reproducing the tables from the saved predictions
 
-No GPU or dataset is needed for this step.
+No GPU and no dataset are needed for this step; it takes under a minute on a laptop.
+
+**Step 1. Get the code and install the packages**
 
 ```bash
+git clone https://github.com/javersifaz05-rgb/pediatric-pneumonia-softvote-ensemble.git
+cd pediatric-pneumonia-softvote-ensemble
 pip install numpy pandas scikit-learn scipy matplotlib
-CXR_OUT_DIR=. python code/evaluate.py      # rewrites results/ from predictions/
 ```
+
+**Step 2. Recompute every table from `predictions/`**
+
+Linux / macOS:
+
+```bash
+CXR_OUT_DIR=. python code/evaluate.py
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:CXR_OUT_DIR = "."
+python code/evaluate.py
+```
+
+This rewrites `results/` from the saved softmax outputs. Nothing is retrained and no choice is made on the test set.
+
+**Step 3. Check the output against the paper**
+
+`git diff results/` should show no changes. The main numbers to look for in `results/results.md`:
+
+| Paper item | Value | Where in `results/results.md` |
+|---|---|---|
+| Ensemble test accuracy | 85.20 ± 1.44 % | "Test accuracy (%), mean ± SD over seeds" |
+| Best single member (DenseNet121) | 84.08 ± 0.24 % | same table |
+| Hard vote / val-weighted soft vote / deep ensemble | 85.26 / 85.20 / 85.74 % | same table |
+| Patient-level 95 % CIs, seeds 0 / 1 / 2 | 80.64–87.96, 83.25–90.07, 80.41–87.86 % | "Soft-vote ensemble per seed" |
+| Macro AUC / ECE of the ensemble | 0.959 / 0.064 | "Values with three decimals" |
+| Accuracy with borders masked | 60.79 ± 14.20 % | "Test accuracy" table, last column |
+| McNemar tests, ensemble vs each member | per seed | "Exact McNemar test" |
+| Best subset (validation-selected) | VGG16 + DenseNet121 + Xception | "Ablation over model subsets" |
+| Extended search (126 configurations) | four members + flip TTA | "Extended analysis" |
+
+The Grad-CAM border shares (paper: ensemble 0.29) are in `results/gradcam_border_share_all_test_seed1.csv`; recomputing them needs the trained models (see below).
+
+**How the confidence intervals are computed.** Several test images can come from the same child, so the bootstrap resamples *patients*, not images: the 624 test images are grouped by the class-aware patient key taken from the file name (428 patients, 82 with more than one image), and 2,000 patient-level resamples (seed 42) give the percentile interval. See `bootstrap_ci` in `code/evaluate.py`.
 
 ## Full pipeline
 
 1. Download the dataset (Kermany et al., Mendeley Data, doi:10.17632/rscbjbr9sj.2) and keep its original layout: `chest_xray/{train,val,test}/{NORMAL,PNEUMONIA}`.
-2. Set the paths and run the steps in order:
+2. Install the training packages (`pip install -r requirements.txt`), set the paths and run the steps in order:
 
 ```bash
 python code/prep_fast.py /path/to/chest_xray /path/to/chest_xray_512   # copy with longer side <= 512 px

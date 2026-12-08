@@ -21,6 +21,7 @@ Usage:  python evaluate.py
 import itertools
 import os
 import re
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -263,6 +264,8 @@ def extended(runs, seeds, yv, yt, ens_test):
 # Main
 # ---------------------------------------------------------------------------
 def main():
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     os.makedirs(C.RESULT_DIR, exist_ok=True)
     runs, seeds, yv, yt = load()
     global TEST_GROUPS
