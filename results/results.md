@@ -18,7 +18,7 @@ Seeds: [0, 1, 2]. Test images: 624. Validation images: 523.
 
 ## Soft-vote ensemble per seed
 
-| Seed | Correct | Accuracy (%) | 95% patient-level bootstrap CI |
+| Seed | Correct | Accuracy (%) | 95% key-cluster bootstrap CI |
 |---|---|---|---|
 | 0 | 527 | 84.46 | 80.64–87.96 |
 | 1 | 542 | 86.86 | 83.25–90.07 |
@@ -124,7 +124,7 @@ Top 15 of 126 configurations by validation accuracy (full list in extended_ablat
 
 **Validation-selected configuration:** VGG16 + ResNet50 + DenseNet121 + Xception, TTA on. Test accuracy 85.20 ± 0.72 %.
 
-| Seed | Selected config acc (%) | 95% patient-level bootstrap CI | Paper ensemble (4) acc (%) | Selected only | Paper only | McNemar p |
+| Seed | Selected config acc (%) | 95% key-cluster bootstrap CI | Paper ensemble (4) acc (%) | Selected only | Paper only | McNemar p |
 |---|---|---|---|---|---|---|
 | 0 | 84.46 | 80.43–87.95 | 84.46 | 6 | 6 | 1 |
 | 1 | 85.90 | 82.30–89.34 | 86.86 | 2 | 8 | 0.11 |

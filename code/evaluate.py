@@ -9,7 +9,7 @@ Outputs:
   * per-model and ensemble test accuracy, mean +- std over seeds
   * per-class precision / recall / F1, macro AUC, ECE (calibration)
   * exact McNemar test of the ensemble vs each member, for every seed
-  * patient-level (cluster) bootstrap 95% CI of ensemble accuracy, per seed
+  * key-cluster bootstrap (filename-derived patient keys) 95% CI of ensemble accuracy, per seed
   * baselines: hard voting, val-accuracy-weighted soft voting,
     multi-seed deep ensemble
   * ablation over all 15 model subsets (val and test accuracy)
@@ -244,7 +244,7 @@ def extended(runs, seeds, yv, yt, ens_test):
     sel = {s: soft_vote([_p(runs[(m, s)], "test", best.tta) for m in best.members]) for s in seeds}
     out.append(f"\n**Validation-selected configuration:** {best.subset}, TTA "
                f"{'on' if best.tta else 'off'}. Test accuracy {best.test} %.\n")
-    out.append("| Seed | Selected config acc (%) | 95% patient-level bootstrap CI | Paper ensemble (4) acc (%) | "
+    out.append("| Seed | Selected config acc (%) | 95% key-cluster bootstrap CI | Paper ensemble (4) acc (%) | "
                "Selected only | Paper only | McNemar p |\n|---|---|---|---|---|---|---|")
     for s in seeds:
         lo, hi = bootstrap_ci(yt, sel[s])
@@ -319,7 +319,7 @@ def main():
     md.append(f"| Deep ensemble (4 models × {len(seeds)} seeds) | {acc(yt, deep) * 100:.2f} | |")
 
     md.append("\n## Soft-vote ensemble per seed\n")
-    md.append("| Seed | Correct | Accuracy (%) | 95% patient-level bootstrap CI |\n|---|---|---|---|")
+    md.append("| Seed | Correct | Accuracy (%) | 95% key-cluster bootstrap CI |\n|---|---|---|---|")
     for _, r in per_seed.iterrows():
         md.append(f"| {int(r.seed)} | {round(r.soft_vote * len(yt))} | {r.soft_vote * 100:.2f} | "
                   f"{r.soft_vote_ci_low * 100:.2f}–{r.soft_vote_ci_high * 100:.2f} |")

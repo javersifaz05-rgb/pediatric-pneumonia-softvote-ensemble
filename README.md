@@ -22,7 +22,7 @@ The ensemble averages the softmax outputs of four ImageNet-pretrained CNNs (VGG1
 | Xception | 82.32 ± 1.91 | 55.98 ± 4.84 | 0.948 | 0.039 |
 | **Soft vote (4)** | **85.20 ± 1.44** | 60.79 ± 14.20 | 0.959 | 0.064 |
 
-Full tables (per seed, patient-level bootstrap CIs, per-class metrics, exact McNemar tests, subset and extended ablations) are in [`results/results.md`](results/results.md). Its last section repeats the AUC and ECE values with three decimals, as printed in the paper.
+Full tables (per seed, key-cluster bootstrap CIs, per-class metrics, exact McNemar tests, subset and extended ablations) are in [`results/results.md`](results/results.md). Its last section repeats the AUC and ECE values with three decimals, as printed in the paper.
 
 ## Repository layout
 
@@ -74,7 +74,7 @@ This rewrites `results/` from the saved softmax outputs. Nothing is retrained an
 | Ensemble test accuracy | 85.20 ± 1.44 % | "Test accuracy (%), mean ± SD over seeds" |
 | Best single member (DenseNet121) | 84.08 ± 0.24 % | same table |
 | Hard vote / val-weighted soft vote / deep ensemble | 85.26 / 85.20 / 85.74 % | same table |
-| Patient-level 95 % CIs, seeds 0 / 1 / 2 | 80.64–87.96, 83.25–90.07, 80.41–87.86 % | "Soft-vote ensemble per seed" |
+| Key-cluster bootstrap 95 % CIs, seeds 0 / 1 / 2 | 80.64–87.96, 83.25–90.07, 80.41–87.86 % | "Soft-vote ensemble per seed" |
 | Macro AUC / ECE of the ensemble | 0.959 / 0.064 | "Values with three decimals" |
 | Accuracy with borders masked | 60.79 ± 14.20 % | "Test accuracy" table, last column |
 | McNemar tests, ensemble vs each member | per seed | "Exact McNemar test" |
@@ -83,7 +83,7 @@ This rewrites `results/` from the saved softmax outputs. Nothing is retrained an
 
 The Grad-CAM border shares (paper: ensemble 0.29) are in `results/gradcam_border_share_all_test_seed1.csv`; recomputing them needs the trained models (see below).
 
-**How the confidence intervals are computed.** Several test images can come from the same child, so the bootstrap resamples *patients*, not images: the 624 test images are grouped by the class-aware patient key taken from the file name (428 patients, 82 with more than one image), and 2,000 patient-level resamples (seed 42) give the percentile interval. See `bootstrap_ci` in `code/evaluate.py`.
+**How the confidence intervals are computed.** Several test images can come from the same child, so the bootstrap resamples *keys*, not images: the 624 test images are grouped by the class-aware patient key taken from the file name (428 keys, 82 with more than one image), and 2,000 key-cluster resamples (seed 42) give the percentile interval. See `bootstrap_ci` in `code/evaluate.py`. These keys are derived from file names and are not verified patient identities, so this is a key-cluster bootstrap rather than a verified patient-level one, and the intervals may still be slightly too narrow.
 
 ## Full pipeline
 
