@@ -80,6 +80,7 @@ This rewrites `results/` from the saved softmax outputs. Nothing is retrained an
 | McNemar tests, ensemble vs each member | per seed | "Exact McNemar test" |
 | Best subset (validation-selected) | VGG16 + DenseNet121 + Xception | "Ablation over model subsets" |
 | Extended search (126 configurations) | four members + flip TTA | "Extended analysis" |
+| Discussion: selection on the test set (not our result) | 89.21 % / 90.06 %; 39.6 % key overlap | `results/test_selection_audit.md`, from `python code/test_selection_audit.py` |
 
 The Grad-CAM border shares (paper: ensemble 0.29) are in `results/gradcam_border_share_all_test_seed1.csv`; recomputing them needs the trained models (see below).
 
